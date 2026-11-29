@@ -1,0 +1,506 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sahithi Chevugani Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--text:#121a3d;--muted:#535d82;--line:#d9def2;--royal:#3150d3;--hero:#15215c;--sun:#ffbe3d;--display:'Bricolage Grotesque',system-ui,sans-serif}
+:root[data-theme=dark]{--bg:#0b102b;--card:#141b41;--text:#eef1ff;--muted:#abb4dc;--line:#2a3568;--royal:#93a8ff;--hero:#101950}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:16px/1.65 'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-wrap:break-word}
+img,video,iframe{max-width:100%}
+a{color:var(--royal)}
+h1,h2,h3{font-family:var(--display);line-height:1.15}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:14px}
+h3{font-size:1.15rem;margin:0 0 6px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:30;background:#fff;padding:8px}
+.loading{padding:60px 24px;max-width:60ch;margin:auto}
+
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(16px,calc((100% - 1120px)/2));background:var(--card);border-bottom:1px solid var(--line)}
+.brand{font:800 1.1rem var(--display);color:var(--text);text-decoration:none}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{color:var(--text);text-decoration:none;font-weight:500}
+.nav nav a:hover{color:var(--royal);text-decoration:underline}
+.nav button{font:inherit;background:none;color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.menu-btn{display:none}
+
+.hero{background:var(--hero);color:#fff;padding:56px 0 36px}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.status{display:inline-block;border:1px solid #ffffff55;border-radius:14px;padding:6px 14px;font-size:.9rem}
+.status::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#58e08f;margin-right:9px}
+h1{font-size:clamp(2.7rem,7.5vw,5.6rem);font-weight:800;letter-spacing:-.025em;line-height:.98;margin:20px 0 16px}
+.headline{font:600 clamp(1.25rem,2.5vw,1.65rem)/1.3 var(--display);color:var(--sun);margin-bottom:12px}
+.intro{max-width:60ch;color:#e1e6ff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.btn{display:inline-block;font:700 .95rem 'Figtree',system-ui,sans-serif;padding:11px 20px;border-radius:10px;border:2px solid currentColor;background:transparent;color:var(--royal);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.12);text-decoration:underline}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.primary{background:var(--sun);border-color:var(--sun);color:#17152a}
+.hero .btn:not(.primary){color:#fff}
+.social{display:flex;gap:20px}.social a{color:#fff;font-weight:700}
+.photo{justify-self:center;width:min(360px,80%);aspect-ratio:4/5;border-radius:200px 200px 22px 22px;border:3px solid var(--sun);padding:9px}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:190px 190px 14px 14px;display:block}
+
+.matcher{margin-top:44px;background:var(--card);color:var(--text);border-radius:18px;padding:22px}
+.matcher h2{font-size:1.35rem}
+.role-row{display:flex;flex-wrap:wrap;gap:8px}
+.role-row button{font:700 .95rem 'Figtree',system-ui,sans-serif;padding:10px 18px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--text);cursor:pointer}
+.role-row button[aria-pressed=true]{background:var(--royal);border-color:var(--royal);color:var(--bg)}
+#matchNote:not(:empty){margin-top:12px;color:var(--muted)}
+
+.block{padding:68px 0 0}
+.sub,.meta{color:var(--muted)}
+.meta{font-size:.9rem}
+.search input{margin:16px 0 22px;max-width:420px}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:border-color .2s,opacity .2s}
+.card:hover,.card:focus-within{border-color:var(--royal)}
+.card.featured:first-child{grid-column:1/-1;flex-direction:row}
+.card.featured:first-child>.cover{width:46%;height:auto;min-height:250px}
+.cover{width:100%;height:150px;object-fit:cover}
+.flow{display:flex;align-items:center;justify-content:center;gap:5px;padding:14px;background:var(--hero);color:#fff;font-size:.75rem;font-weight:700}
+.flow span{border:1.5px solid #ffffff77;border-radius:8px;padding:6px 8px}
+.flow i{width:9px;height:2px;background:var(--sun);flex:none}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.open{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.more{margin-top:auto;padding-top:8px;color:var(--royal);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:4px 0}
+.chips li{font-size:.83rem;border:1px solid var(--line);border-radius:7px;padding:3px 10px}
+.dim{opacity:.55}.dim:hover,.dim:focus-within{opacity:1}
+
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:26px}
+.skill{border-top:3px solid var(--royal);padding-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-content:start}
+.two h3{margin-top:10px}
+.entry{border-left:3px solid var(--line);padding:0 0 22px 18px}
+.entry ul,dialog ul,dialog ol{padding-left:20px}
+.award{background:var(--sun);color:#17152a;border-radius:18px;padding:24px;margin-bottom:22px}.award a{color:#17152a}
+.certs{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:0 28px}
+.certs li{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding:14px 0}
+.certs span{color:var(--muted);font-size:.9rem}
+
+.contact{margin-top:72px;padding:60px 0 24px;background:var(--card);border-top:1px solid var(--line)}
+.contact .two{padding:0}
+form label{display:block;font-weight:700;margin-bottom:12px}
+form label input,form label textarea{margin-top:5px;font-weight:400}
+.contact form .btn.primary{width:100%}
+#formNote{margin-top:8px;color:var(--muted);font-size:.9rem}
+.foot{margin-top:40px;color:var(--muted);font-size:.9rem}
+
+dialog{margin:auto;width:min(760px,100% - 24px);max-height:90vh;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);padding:0}
+dialog::backdrop{background:#060a22cc}
+#modalBody{padding:24px}
+#modalBody h3{margin-top:22px}
+.close{float:right;font:inherit;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.shot{margin-top:18px;border-radius:12px}
+.walk{border:1px solid var(--line);border-radius:14px;padding:14px}
+.walk-screen{min-height:150px;display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--hero);color:#fff;border-radius:10px;padding:20px}
+.walk-screen strong{font:800 1.7rem var(--display);color:var(--sun)}
+.walk-dots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.walk-dots button{flex:1;min-width:90px;font:inherit;font-size:.85rem;padding:7px;background:none;color:var(--text);border:0;border-top:4px solid var(--line);cursor:pointer}
+.walk-dots button[aria-current=step]{border-top-color:var(--royal);font-weight:700}
+.note{margin-top:20px;padding:12px 14px;border:1.5px dashed var(--muted);border-radius:10px;font-size:.92rem}
+.summary{white-space:pre-line;margin:14px 0 20px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--sun);color:#17152a;font-weight:700;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+.preview-bar{position:fixed;left:12px;bottom:12px;background:#b42318;color:#fff;padding:7px 12px;border-radius:8px;z-index:20}
+
+@media(max-width:820px){
+  .menu-btn{display:block}
+  .nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;padding:16px;background:var(--card);border-bottom:1px solid var(--line)}
+  .nav nav.open{display:flex}
+  .hero{padding-top:30px}
+  .hero-grid,.two{grid-template-columns:minmax(0,1fr);gap:28px}
+  .photo{order:-1;width:200px}
+  .card.featured:first-child{flex-direction:column}
+  .card.featured:first-child>.cover{width:100%;min-height:150px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+</style>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="#top" id="brand">Portfolio</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu">
+      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#awards">Certificates</a><a href="#contact">Contact</a>
+      <button id="themeBtn" type="button">Dark mode</button>
+    </nav>
+  </header>
+  <main id="main"><p class="loading" id="loading">Loading portfolio…</p></main>
+  <dialog id="modal" aria-labelledby="modalTitle"><div id="modalBody"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Please turn on JavaScript to view this portfolio.</p></noscript>
+  <script>
+/* Helpers shared by the public site and the editor. */
+const DRAFT_KEY = 'portfolio-draft';
+
+/* Escape text before putting it into HTML. */
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* Allow only safe link types: https, http, mailto and files inside this site. */
+function safeUrl(url) {
+  const u = String(url ?? '').trim();
+  if (!u) return '';
+  if (/^(https?:|mailto:)/i.test(u)) return u;
+  if (/^data:(image\/(jpeg|png|webp)|video\/(mp4|webm)|application\/pdf);base64,/i.test(u)) return u;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith('//')) return '';
+  return u;
+}
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+/* Browser storage can be blocked, so every access is wrapped. */
+const store = {
+  get(k, s = 'localStorage') { try { return window[s].getItem(k); } catch { return null; } },
+  set(k, v, s = 'localStorage') { try { window[s].setItem(k, v); return true; } catch { return false; } },
+  del(k, s = 'localStorage') { try { window[s].removeItem(k); } catch {} }
+};
+
+/* Public portfolio. All content comes from data/portfolio.json. */
+let DATA;
+const INLINE = {"profile": {"name": "Chevugani Sahithi", "shortName": "Sahithi", "headline": "AI student who builds web apps people can try", "intro": "I'm an Integrated M.Tech Computer Science (AI) student at VIT Bhopal University. I work with Python, machine learning and front-end development, and I built NEXORA AI, a chatbot that helps students with coding and debugging.", "about": "I'm interested in software engineering and applied AI. I enjoy turning a problem into something that works in the browser, and I'm comfortable working on my own or in a team. I value clean code, logical problem solving and continuous learning.", "availability": "Open to AI/ML, software development, Python and Generative AI internships", "email": "chevuganisahithi@gmail.com", "linkedin": "https://www.linkedin.com/in/chevuganisahithi/", "github": "https://github.com/chevuganisahithi", "phone": "", "photo": "assets/sahithi-photo.jpg", "resume": "", "formKey": "", "languages": ["Telugu", "English", "Hindi (basic)"], "interests": ["Applied AI", "Software Engineering", "Generative AI", "Web Development", "UI/UX", "Responsible Technology"]}, "roles": [{"id": "ai", "label": "AI / ML"}, {"id": "software", "label": "Software development"}, {"id": "web", "label": "Web development"}, {"id": "data", "label": "Data"}], "projects": [{"id": "nexora-ai", "title": "NEXORA AI", "kind": "Conversational coding and learning assistant", "status": "Live", "roles": ["ai", "web", "software"], "summary": "A chatbot that helps students debug code, understand concepts and practise.", "problem": "Students need a patient, approachable place to ask coding questions.", "myRole": "Project creator", "features": ["Four starting points: debugging help, concept explanations, practice challenges and study chats", "Serverless chat endpoint that keeps the API key off the browser", "Checks incoming messages and limits conversation length", "Instructions that tell the assistant to explain the cause of a bug and not to invent results"], "steps": [{"title": "Ask", "text": "A student types a question or pastes code with an error."}, {"title": "Send", "text": "The browser sends the recent conversation to a serverless function."}, {"title": "Generate", "text": "The function checks the request and calls a language model through the Groq API."}, {"title": "Learn", "text": "The reply appears in the chat. AI-generated code should still be tested."}], "stack": ["HTML", "CSS", "JavaScript", "Vercel Functions", "Groq API"], "notes": "AI replies can be wrong, so users should verify generated code.", "live": "https://nexoraai-wheat.vercel.app/", "code": "https://github.com/chevuganisahithi/NEXORA-AI", "video": "assets/videos/nexora-ai.mp4", "image": "", "featured": true}, {"id": "fraud-detection", "title": "Credit Card Fraud Detection", "kind": "Team machine learning project", "status": "Academic project", "roles": ["ai", "data", "software"], "summary": "Classifying card transactions as legitimate or potentially fraudulent, comparing several models.", "problem": "Fraud is rare compared with normal transactions, so accuracy alone can mislead.", "myRole": "Member of a five-person project team", "features": ["Data cleaning and feature scaling", "Compared Logistic Regression, Decision Tree, Random Forest, KNN, Naive Bayes and a hybrid model", "Evaluated with confusion matrices, accuracy, precision, recall and F1-score", "In the team's reported experiments, Random Forest was the strongest balanced performer"], "steps": [{"title": "Prepare", "text": "Clean the historical transaction data and scale the features."}, {"title": "Split", "text": "Separate the data into training and test sets."}, {"title": "Train", "text": "Train each classification model."}, {"title": "Compare", "text": "Check confusion matrices, precision, recall and F1-score, not only accuracy."}], "stack": ["Python", "Pandas", "NumPy", "Machine Learning"], "notes": "Offline academic evaluation. It is not a live banking system.", "live": "", "code": "", "video": "assets/videos/fraud-detection.mp4", "image": "", "featured": true}, {"id": "responsible-india", "title": "Responsible India Platform", "kind": "Civic-tech concept by SR TEAM", "status": "Concept proposal", "roles": ["ai", "web"], "summary": "A proposed platform where citizens learn about public issues, report them responsibly and follow updates.", "problem": "People need clear guidance on reporting public issues and seeing what happens next.", "myRole": "Team lead (as listed in the submission)", "features": ["Starts with helmet-safety awareness and citizen reporting", "Reports with photo, location and details", "Status visibility and recognition for responsible participation", "Proposed AI-assisted validation with human or authority review"], "steps": [{"title": "Learn", "text": "A citizen reads guidance about the issue."}, {"title": "Report", "text": "They submit a photo, location and details."}, {"title": "Review", "text": "The proposal pairs AI-assisted checks with human review."}, {"title": "Follow", "text": "The citizen sees the report status."}], "stack": ["Product design", "AI concept", "Civic technology"], "notes": "This is a proposal for the AWS AI for Bharat Hackathon. CCTV, police alerts, missing-person workflows and government integration are future ideas, not deployed features.", "live": "", "code": "", "video": "assets/videos/responsible-india.mp4", "image": "", "featured": true}, {"id": "delivery-management", "title": "Delivery Agent Management System", "kind": "Web application interface", "status": "Project", "roles": ["web", "software"], "summary": "An interface for organising delivery assignments and following tasks.", "problem": "Delivery tasks are easier to manage when they are clearly organised.", "myRole": "Developer", "features": ["Organises delivery assignments", "Presents task-tracking information clearly", "Simple flow for viewing delivery tasks"], "steps": [{"title": "Open", "text": "View the delivery tasks."}, {"title": "Organise", "text": "See which assignments belong where."}, {"title": "Track", "text": "Check task information."}], "stack": ["HTML", "CSS", "JavaScript"], "notes": "", "live": "", "code": "", "video": "assets/videos/delivery-management.mp4", "image": "", "featured": false}, {"id": "bill-generator", "title": "Automated Bill Generator", "kind": "Billing application", "status": "Project", "roles": ["software"], "summary": "Creates invoices and calculates the totals automatically.", "problem": "Manual bill calculation takes time and invites mistakes.", "myRole": "Developer", "features": ["Generates invoices", "Automates calculation steps", "Structured billing inputs and outputs"], "steps": [{"title": "Enter", "text": "Add the billing details."}, {"title": "Calculate", "text": "The program works out the amounts."}, {"title": "Generate", "text": "An invoice is produced."}], "stack": ["Python", "Java"], "notes": "", "live": "", "code": "", "video": "assets/videos/bill-generator.mp4", "image": "", "featured": false}, {"id": "frontend-collection", "title": "Front-End Portfolio and Mini-Projects", "kind": "Interactive browser projects", "status": "Project", "roles": ["web"], "summary": "A portfolio page, tourism landing page, image slider, calculator, greeting generator and colour-change button.", "problem": "Practice in layout, interaction and responsive design.", "myRole": "Developer", "features": ["Responsive layouts for desktop and mobile", "JavaScript-driven interactions", "Six small browser interfaces"], "steps": [{"title": "Design", "text": "Plan the layout."}, {"title": "Build", "text": "Write it with HTML, CSS and Bulma."}, {"title": "Interact", "text": "Add behaviour with JavaScript."}], "stack": ["HTML", "CSS", "JavaScript", "Bulma CSS"], "notes": "", "live": "", "code": "", "video": "assets/videos/frontend-collection.mp4", "image": "", "featured": false}], "skills": [{"group": "Programming", "roles": ["ai", "software", "data", "web"], "items": ["Python", "C", "C++", "Java (foundational)"]}, {"group": "Computer science", "roles": ["software"], "items": ["Data Structures & Algorithms", "Object-Oriented Programming", "DBMS", "Algorithm Analysis"]}, {"group": "AI and machine learning", "roles": ["ai", "data"], "items": ["Classification", "Data Preprocessing", "Feature Scaling", "Model Evaluation", "Confusion Matrices", "Precision", "Recall", "F1-score"]}, {"group": "Data tools", "roles": ["data", "ai"], "items": ["Pandas", "NumPy"]}, {"group": "Web development", "roles": ["web", "software"], "items": ["HTML5", "CSS3", "JavaScript", "Responsive Web Design", "Bulma CSS", "REST API concepts (learning)"]}, {"group": "Developer tools", "roles": ["software", "web"], "items": ["Git", "GitHub", "VS Code", "Command line fundamentals", "Online compilers"]}, {"group": "Design", "roles": ["web"], "items": ["UI/UX fundamentals", "Canva", "Adobe Photoshop", "Digital design"]}, {"group": "Exploring now", "roles": ["ai"], "items": ["LLM fundamentals", "Prompt engineering", "Embeddings", "RAG", "AI agents", "Cloud fundamentals (learning)"]}], "experience": [{"title": "Web Developer Intern", "org": "Cognifyz Technologies", "period": "", "points": ["Built responsive pages and interactive components with HTML, CSS, JavaScript and Bulma CSS", "Completed tasks including a portfolio page, content webpage, calculator, image slider, greeting interface and colour-change controls", "Practised responsive design, debugging and maintainable front-end code"]}, {"title": "Data Analyst Intern (offer received)", "org": "Bluestock Fintech", "period": "", "points": ["Offer for a remote, part-time internship focused on data analytics in fintech"]}], "education": [{"title": "Integrated M.Tech, Computer Science and Engineering (AI)", "org": "VIT Bhopal University, Madhya Pradesh", "period": "2024 to 2029 (expected)", "score": "CGPA 8+"}, {"title": "Intermediate (MPC)", "org": "Impulse Junior College, Hyderabad", "period": "2022 to 2024", "score": "93.8%"}, {"title": "SSC", "org": "Sri Saraswathi English Medium High School", "period": "2022", "score": "87.5%"}], "achievements": [{"title": "AI for Bharat Hackathon: Top Innovator", "text": "Shortlisted for the Prototype Development Phase, then developed and submitted a qualified prototype using generative AI on AWS, in collaboration with Hack2skill.", "link": ""}], "certifications": [{"title": "Applied Machine Learning in Python", "issuer": "University of Michigan, Coursera", "link": ""}, {"title": "Advanced Software Engineering Job Simulation", "issuer": "Walmart Global Tech, Forage", "link": ""}, {"title": "GenAI-Powered Data Analytics Job Simulation", "issuer": "Tata, Forage", "link": ""}, {"title": "Fundamentals of AI and ML", "issuer": "Vityarthi, VIT Bhopal University", "link": ""}, {"title": "Python Essentials", "issuer": "Vityarthi, VIT Bhopal University", "link": ""}, {"title": "Frame-to-Work: Crack Your Dream Job in Top Companies", "issuer": "GUVI \u00d7 HCL webinar", "link": ""}, {"title": "Internship Common Aptitude Test (ICAT)", "issuer": "Participation certificate", "link": ""}]};
+let activeRole = 'all';
+let player = null;
+const preview = new URLSearchParams(location.search).has('preview');
+
+async function loadData() {
+  return INLINE;
+  if (preview) {
+    const draft = store.get(DRAFT_KEY);
+    if (draft) return JSON.parse(draft);
+  }
+  const res = await fetch('data/portfolio.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+const link = (url, label, cls = '') => safeUrl(url)
+  ? `<a class="${cls}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : '';
+const chips = (list) => `<ul class="chips">${(list || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
+const matches = (item) => activeRole === 'all' || (item.roles || []).includes(activeRole);
+
+function cover(p) {
+  const img = safeUrl(p.image);
+  return img
+    ? `<img class="cover" src="${esc(img)}" alt="Screenshot of ${esc(p.title)}" loading="lazy">`
+    : `<div class="cover flow" aria-hidden="true">${(p.steps || []).slice(0, 4).map((s) => `<span>${esc(s.title)}</span>`).join('<i></i>')}</div>`;
+}
+
+function render() {
+  const p = DATA.profile;
+  document.title = `${p.name} | Portfolio`;
+  $('#brand').textContent = p.name;
+  $('#main').innerHTML = `
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="status">${esc(p.availability)}</p>
+        <h1>${esc(p.name)}</h1>
+        <p class="headline">${esc(p.headline)}</p>
+        <p class="intro">${esc(p.intro)}</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Contact me</a>
+          ${safeUrl(p.resume) ? `<a class="btn" href="${esc(safeUrl(p.resume))}" download="${esc(p.name.replace(/\s+/g, '_'))}_Resume.pdf">Download resume</a>` : ''}
+          <button class="btn" type="button" data-act="summary">30-second summary</button>
+        </div>
+        <p class="social">${link(p.linkedin, 'LinkedIn')}${link(p.github, 'GitHub')}<a href="mailto:${esc(p.email)}">Email</a></p>
+      </div>
+      <figure class="photo"><img src="${esc(safeUrl(p.photo))}" alt="Photo of ${esc(p.name)}"></figure>
+    </div>
+    <div class="wrap matcher">
+      <h2>What are you hiring for?</h2>
+      <div class="role-row" role="group" aria-label="Filter by role">
+        ${[{ id: 'all', label: 'Everything' }, ...DATA.roles].map((r) =>
+          `<button type="button" data-role="${esc(r.id)}" aria-pressed="${r.id === activeRole}">${esc(r.label)}</button>`).join('')}
+      </div>
+      <p id="matchNote" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap block">
+    <h2>Projects</h2>
+    <p class="sub">Select a project to see its details and demo.</p>
+    <label class="search"><span class="sr">Search projects</span><input id="search" type="search" placeholder="Search by name or technology"></label>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <section id="skills" class="wrap block">
+    <h2>Skills</h2>
+    <div class="skill-grid" id="skillGrid"></div>
+  </section>
+
+  <section id="about" class="wrap block two">
+    <div><h2>About me</h2><p>${esc(p.about)}</p></div>
+    <div><h3>Interests</h3>${chips(p.interests)}<h3>Languages</h3>${chips(p.languages)}</div>
+  </section>
+
+  <section id="journey" class="wrap block two">
+    <div><h2>Experience</h2>${DATA.experience.map((e) => `
+      <article class="entry"><h3>${esc(e.title)}</h3><p class="meta">${esc(e.org)}${e.period ? `, ${esc(e.period)}` : ''}</p>
+      <ul>${(e.points || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>
+    <div><h2>Education</h2>${DATA.education.map((e) => `
+      <article class="entry"><h3>${esc(e.title)}</h3><p class="meta">${esc(e.org)}, ${esc(e.period)}</p><p><strong>${esc(e.score)}</strong></p></article>`).join('')}</div>
+  </section>
+
+  <section id="awards" class="wrap block">
+    <h2>Achievements and certificates</h2>
+    ${DATA.achievements.map((a) => `<article class="award"><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>${link(a.link, 'View proof')}</article>`).join('')}
+    <ul class="certs">${DATA.certifications.map((c) => `<li><strong>${esc(c.title)}</strong><span>${esc(c.issuer)}</span>${link(c.link, 'View certificate')}</li>`).join('')}</ul>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap two">
+      <div>
+        <h2>Let's talk</h2>
+        <p>Have an internship or a project in mind? Send me a message.</p>
+        <div class="actions">
+          ${link(p.linkedin, 'Message me on LinkedIn', 'btn primary')}
+          <button class="btn" type="button" data-act="copy">Copy email address</button>
+          ${link(p.github, 'See my GitHub', 'btn')}
+        </div>
+        <p>${esc(p.email)}${p.phone ? `<br>${esc(p.phone)}` : ''}</p>
+      </div>
+      <form id="contactForm">
+        <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Your email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Message<textarea name="message" required maxlength="3000" rows="5"></textarea></label>
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+        <button class="btn primary" type="submit">${p.formKey ? 'Send message' : 'Open in my email app'}</button>
+        <p id="formNote" role="status">${p.formKey ? '' : 'This opens your email app with the message filled in. Press send there.'}</p>
+      </form>
+    </div>
+    <p class="wrap foot">© ${new Date().getFullYear()} ${esc(p.name)}</p>
+  </section>
+  ${preview ? '<div class="preview-bar">Preview of your unpublished draft</div>' : ''}`;
+
+  renderProjects();
+  renderSkills();
+  $('#search').addEventListener('input', renderProjects);
+  $('#contactForm').addEventListener('submit', sendMessage);
+}
+
+function renderProjects() {
+  const q = $('#search').value.trim().toLowerCase();
+  const list = DATA.projects
+    .filter((p) => !q || [p.title, p.kind, p.summary, ...(p.stack || [])].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (matches(b) - matches(a)) || (!!b.featured - !!a.featured));
+  $('#projectGrid').innerHTML = list.length ? list.map((p) => `
+    <article class="card ${p.featured ? 'featured' : ''} ${matches(p) ? '' : 'dim'}">
+      ${cover(p)}
+      <div class="card-body">
+        <p class="meta">${esc(p.status)}</p>
+        <h3><button type="button" class="open" data-project="${esc(p.id)}">${esc(p.title)}</button></h3>
+        <p>${esc(p.summary)}</p>
+        ${chips(p.stack)}
+        <span class="more" aria-hidden="true">View details and demo</span>
+      </div>
+    </article>`).join('') : '<p>No project matches that search. Try another word.</p>';
+  const n = DATA.projects.filter(matches).length;
+  const role = DATA.roles.find((r) => r.id === activeRole);
+  $('#matchNote').textContent = role
+    ? `${n} of ${DATA.projects.length} projects relate to ${role.label}. They are listed first.`
+    : '';
+}
+
+function renderSkills() {
+  $('#skillGrid').innerHTML = [...DATA.skills].sort((a, b) => matches(b) - matches(a))
+    .map((s) => `<div class="skill ${matches(s) ? '' : 'dim'}"><h3>${esc(s.group)}</h3>${chips(s.items)}</div>`).join('');
+}
+
+/* ---------- Project details and demo ---------- */
+function videoHtml(url, title) {
+  const u = safeUrl(url);
+  if (!u) return '';
+  const yt = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+  const drive = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  const frame = (src) => `<iframe class="video" src="${esc(src)}" title="Demo video of ${esc(title)}" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  if (yt) return frame(`https://www.youtube-nocookie.com/embed/${yt[1]}`);
+  if (drive) return frame(`https://drive.google.com/file/d/${drive[1]}/preview`);
+  if (/\.(mp4|webm)(\?|$)/i.test(u) || u.startsWith('data:video')) {
+    const own = u.startsWith('assets/videos/');
+    return `<video class="video" src="${esc(u)}" ${own ? `poster="${esc(u.replace(/\.mp4$/, '.jpg'))}"` : ''} controls playsinline preload="metadata"></video>${own ? '<p class="meta">Silent animated explainer. It is not a screen recording.</p>' : ''}`;
+  }
+  return link(u, 'Watch the demo video', 'btn');
+}
+
+function walkthroughHtml(p) {
+  if (!p.steps?.length) return '';
+  return `<div class="walk">
+    <div class="walk-screen" aria-live="polite"><strong id="stepTitle"></strong><p id="stepText"></p></div>
+    <div class="walk-dots">${p.steps.map((s, i) => `<button type="button" data-step="${i}">${esc(s.title)}</button>`).join('')}</div>
+    <button type="button" class="btn" id="playBtn">Play walkthrough</button>
+  </div>`;
+}
+
+function showStep(p, i) {
+  $('#stepTitle').textContent = p.steps[i].title;
+  $('#stepText').textContent = p.steps[i].text;
+  $$('[data-step]').forEach((b, j) => b.setAttribute('aria-current', j === i ? 'step' : 'false'));
+}
+
+function stopPlayer() {
+  clearInterval(player); player = null;
+  const b = $('#playBtn'); if (b) b.textContent = 'Play walkthrough';
+}
+
+function openModal(html) {
+  stopPlayer();
+  $('#modalBody').innerHTML = `<button type="button" class="close" data-act="close">Close</button>${html}`;
+  const m = $('#modal');
+  if (!m.open) m.showModal();
+  m.scrollTop = 0;
+}
+
+function openProject(id) {
+  const p = DATA.projects.find((x) => x.id === id);
+  if (!p) return;
+  const video = videoHtml(p.video, p.title);
+  openModal(`
+    <p class="meta">${esc(p.kind)} · ${esc(p.status)}</p>
+    <h2 id="modalTitle">${esc(p.title)}</h2>
+    <p>${esc(p.summary)}</p>
+    <div class="actions">${link(p.live, 'Try it live', 'btn primary')}${link(p.code, 'View code', 'btn')}</div>
+    <h3>${video ? 'Demo video' : 'How it works'}</h3>
+    ${video || walkthroughHtml(p)}
+    ${video && p.steps?.length ? `<h3>How it works</h3><ol>${p.steps.map((s) => `<li><strong>${esc(s.title)}.</strong> ${esc(s.text)}</li>`).join('')}</ol>` : ''}
+    ${p.image ? `<img class="shot" src="${esc(safeUrl(p.image))}" alt="Screenshot of ${esc(p.title)}">` : ''}
+    <h3>The problem</h3><p>${esc(p.problem)}</p>
+    <h3>My role</h3><p>${esc(p.myRole)}</p>
+    <h3>What it includes</h3><ul>${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+    <h3>Built with</h3>${chips(p.stack)}
+    ${p.notes ? `<p class="note">${esc(p.notes)}</p>` : ''}`);
+  
+
+  if (!video && p.steps?.length) {
+    let i = 0;
+    showStep(p, 0);
+    $$('[data-step]').forEach((b) => b.addEventListener('click', () => { stopPlayer(); i = +b.dataset.step; showStep(p, i); }));
+    $('#playBtn').addEventListener('click', () => {
+      if (player) return stopPlayer();
+      if (i === p.steps.length - 1) i = 0;
+      showStep(p, i);
+      $('#playBtn').textContent = 'Pause';
+      player = setInterval(() => { if (i >= p.steps.length - 1) return stopPlayer(); showStep(p, ++i); }, 2800);
+    });
+  }
+}
+
+function summaryText() {
+  const p = DATA.profile, e = DATA.education[0];
+  return [
+    `${p.name}: ${p.availability}`,
+    e ? `Education: ${e.title}, ${e.org}, ${e.period}, ${e.score}` : '',
+    `Top projects: ${DATA.projects.filter((x) => x.featured).map((x) => `${x.title} (${x.status})`).join(', ')}`,
+    `Core skills: ${DATA.skills.slice(0, 3).flatMap((s) => s.items.slice(0, 4)).join(', ')}`,
+    DATA.experience[0] ? `Experience: ${DATA.experience[0].title}, ${DATA.experience[0].org}` : '',
+    DATA.achievements[0] ? `Achievement: ${DATA.achievements[0].title}` : '',
+    `Contact: ${p.email} | ${p.linkedin}`
+  ].filter(Boolean).join('\n');
+}
+
+function toast(msg) {
+  const t = $('#toast');
+  // An open dialog sits above the page, so the message must live inside it.
+  ($('#modal').open ? $('#modal') : document.body).appendChild(t);
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t.timer);
+  t.timer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); }
+  catch { window.prompt('Copy this text:', text); }
+}
+
+async function sendMessage(e) {
+  e.preventDefault();
+  const form = e.target, note = $('#formNote'), p = DATA.profile;
+  const f = Object.fromEntries(new FormData(form));
+  if (f.botcheck) return;
+  if (!p.formKey) {
+    location.href = `mailto:${p.email}?subject=${encodeURIComponent('Portfolio message from ' + f.name)}&body=${encodeURIComponent(`${f.message}\n\nFrom: ${f.name} (${f.email})`)}`;
+    return;
+  }
+  const btn = $('button', form);
+  btn.disabled = true; note.textContent = 'Sending…';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: p.formKey, subject: 'Portfolio message from ' + f.name, name: f.name, email: f.email, message: f.message })
+    });
+    const out = await res.json();
+    if (!res.ok || !out.success) throw new Error(out.message || 'Request failed');
+    form.reset(); note.textContent = 'Message sent. Thank you!';
+  } catch {
+    note.textContent = `The message was not sent. Please email ${p.email} directly.`;
+  } finally { btn.disabled = false; }
+}
+
+/* ---------- Page events ---------- */
+document.addEventListener('click', (e) => {
+  const role = e.target.closest('[data-role]');
+  if (role) {
+    activeRole = role.dataset.role;
+    $$('[data-role]').forEach((b) => b.setAttribute('aria-pressed', b === role));
+    renderProjects(); renderSkills();
+    return;
+  }
+  const card = e.target.closest('.card');
+  if (card) return openProject($('[data-project]', card).dataset.project);
+  const act = e.target.closest('[data-act]')?.dataset;
+  if (!act) return;
+  if (act.act === 'close') $('#modal').close();
+  if (act.act === 'copy') copy(DATA.profile.email, 'Email address copied');
+  if (act.act === 'share') copy(`${location.origin}${location.pathname}#project/${act.id}`, 'Project link copied');
+  if (act.act === 'copy-summary') copy(summaryText(), 'Summary copied');
+  if (act.act === 'summary') openModal(`<h2 id="modalTitle">30-second summary</h2><p class="summary">${esc(summaryText())}</p><button type="button" class="btn primary" data-act="copy-summary">Copy summary</button>`);
+});
+
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') e.target.close(); });
+$('#modal').addEventListener('close', () => {
+  stopPlayer();
+  $('#modalBody').innerHTML = ''; // also stops any playing video
+  if (location.hash.startsWith('#project/')) history.replaceState(null, '', location.pathname + location.search);
+});
+
+$('#menuBtn').addEventListener('click', () => {
+  const open = $('#menu').classList.toggle('open');
+  $('#menuBtn').setAttribute('aria-expanded', open);
+});
+$('#menu').addEventListener('click', (e) => {
+  if (e.target.tagName === 'A') { $('#menu').classList.remove('open'); $('#menuBtn').setAttribute('aria-expanded', 'false'); }
+});
+
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $('#themeBtn').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+}
+setTheme(store.get('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#themeBtn').addEventListener('click', () => {
+  const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(t); store.set('theme', t);
+});
+
+const openFromHash = () => { if (location.hash.startsWith('#project/')) openProject(location.hash.slice(9)); };
+addEventListener('hashchange', openFromHash);
+
+loadData().then((d) => {
+  DATA = d; render(); openFromHash();
+  if (location.hash && !location.hash.startsWith('#project/')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}).catch(() => {
+  $('#main').innerHTML = '<p class="loading">The portfolio content did not load. If you opened this file by double-clicking it, run a local server instead (see README.md). Otherwise, check that data/portfolio.json exists and is valid.</p>';
+});
+
+</script>
+
+</body></html>
